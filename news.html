@@ -231,7 +231,13 @@
     document.getElementById('art-cat').textContent  = a.category||'Update';
     document.getElementById('art-date').textContent = formatDate(a.date);
     document.getElementById('art-title').textContent = a.title||'';
-    document.getElementById('art-body').textContent  = (a.body||'').trim() || (a.summary||'');
+    // Render body: escape HTML then turn URLs into clickable links
+    (function(){
+      var text = ((a.body||'').trim() || (a.summary||''));
+      var escaped = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      var linked = escaped.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#2d59a8;word-break:break-all;">$1</a>');
+      document.getElementById('art-body').innerHTML = linked;
+    })();
     var iw = document.getElementById('art-img-wrap');
     if(a.imageUrl){ document.getElementById('art-img').src=a.imageUrl; iw.style.display='block'; }
     else { iw.style.display='none'; }
